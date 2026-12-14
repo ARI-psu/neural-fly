@@ -1,0 +1,26 @@
+<launch>
+  <arg name="robot_namespace" default="uav1"/>
+  <arg name="model_path" default="$(find neural_fly_residual)/models/am960_fixed_3hz.npz"/>
+  <arg name="odom_topic" default="/$(arg robot_namespace)/odometry"/>
+  <arg name="rc_out_topic" default="/$(arg robot_namespace)/mavros/rc/out"/>
+  <arg name="world_frame" default="$(arg robot_namespace)/map"/>
+  <arg name="body_frame" default="$(arg robot_namespace)/base_link"/>
+  <arg name="publish_hz" default="30.0"/>
+  <arg name="max_odom_age_s" default="0.10"/>
+  <arg name="max_rc_age_s" default="0.10"/>
+  <arg name="reject_out_of_range" default="true"/>
+
+  <group ns="/$(arg robot_namespace)/neural_fly">
+    <node pkg="neural_fly_residual" type="residual_node.py" name="residual_node" output="screen">
+      <remap from="odom" to="$(arg odom_topic)"/>
+      <remap from="rc_out" to="$(arg rc_out_topic)"/>
+      <param name="model_path" value="$(arg model_path)"/>
+      <param name="world_frame" value="$(arg world_frame)"/>
+      <param name="body_frame" value="$(arg body_frame)"/>
+      <param name="publish_hz" type="double" value="$(arg publish_hz)"/>
+      <param name="max_odom_age_s" type="double" value="$(arg max_odom_age_s)"/>
+      <param name="max_rc_age_s" type="double" value="$(arg max_rc_age_s)"/>
+      <param name="reject_out_of_range" type="bool" value="$(arg reject_out_of_range)"/>
+    </node>
+  </group>
+</launch>

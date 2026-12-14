@@ -1,0 +1,112 @@
+{
+  "upstream_commit": "0ed50246b1f1db194e8f0726749351636d3501bf",
+  "upstream_notebook_sha256": "4d1d46ab3c7bd89c3b567df18858b5c9da0d009cff46acdc7a216ab20df2521a",
+  "dataset_manifest_sha256": "5e4864d0c2720939ec8ef2176f754b88e0f59418c5ff98fabaa0ccfe3f36f33b",
+  "seed": 7,
+  "target_unit": "m/s²",
+  "mass_kg": null,
+  "label_lowpass_hz": 3.0,
+  "checkpoint_epoch_suffix": 200,
+  "trajectories_and_sample_counts": {
+    "train": {
+      "traj001": 956,
+      "traj002": 957,
+      "traj003": 716,
+      "traj004": 717,
+      "traj005": 596,
+      "traj006": 596,
+      "traj007": 717,
+      "traj008": 716,
+      "traj009": 956,
+      "traj010": 957,
+      "traj011": 716,
+      "traj012": 712,
+      "traj013": 590,
+      "traj014": 596,
+      "traj015": 716,
+      "traj016": 716,
+      "traj017": 956,
+      "traj018": 957,
+      "traj019": 717,
+      "traj020": 717,
+      "traj021": 597,
+      "traj022": 596,
+      "traj023": 716,
+      "traj024": 596,
+      "traj025": 596,
+      "traj026": 596,
+      "traj027": 597,
+      "traj028": 596,
+      "traj029": 597,
+      "traj030": 596,
+      "traj031": 596,
+      "traj032": 597,
+      "traj033": 597,
+      "traj034": 596,
+      "traj035": 897,
+      "traj036": 896,
+      "traj041": 1557,
+      "traj042": 1369,
+      "traj043": 1916,
+      "traj044": 1557
+    }
+  },
+  "training_domains": {
+    "fixed": {
+      "trajectories": [
+        "traj001",
+        "traj003",
+        "traj005",
+        "traj007",
+        "traj009",
+        "traj011",
+        "traj013",
+        "traj015",
+        "traj017",
+        "traj019",
+        "traj021",
+        "traj023",
+        "traj024",
+        "traj028",
+        "traj032",
+        "traj035",
+        "traj041",
+        "traj042",
+        "traj043"
+      ]
+    },
+    "slow": {
+      "trajectories": [
+        "traj006",
+        "traj012",
+        "traj016",
+        "traj018",
+        "traj025",
+        "traj029",
+        "traj033",
+        "traj044"
+      ]
+    },
+    "medium": {
+      "trajectories": [
+        "traj002",
+        "traj014",
+        "traj020",
+        "traj026",
+        "traj030",
+        "traj036"
+      ]
+    },
+    "fast": {
+      "trajectories": [
+        "traj004",
+        "traj008",
+        "traj010",
+        "traj022",
+        "traj027",
+        "traj031",
+        "traj034"
+      ]
+    }
+  }
+}

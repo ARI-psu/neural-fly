@@ -14,9 +14,15 @@ Soon-Jo Chung[^corresponding]
 
 This data and code is provided as part of the Science Robotics research article "Neural-Fly enables rapid learning for agile flight in strong winds", published on May 4th, 2022 [here](https://www.science.org/doi/abs/10.1126/scirobotics.abm6597).
 
+## AM960 ROS 1 deployment
+
+The [ROS package](ros/neural_fly_residual) publishes the AM960's predicted world-frame residual acceleration from odometry and six motor PWM channels. The launch file loads the bundled NumPy deployment checkpoint by default. The matching PyTorch training checkpoint and its provenance are in [`checkpoints/`](checkpoints/). See the [package instructions](ros/neural_fly_residual/README.md) for setup, topics, controller integration, and offline training and export.
+
+Keep local AM960 training data under `data/am960-nowind/`. The deployment checkpoint is sufficient to run the ROS node on a fresh clone. Datasets and generated run outputs are stored locally.
+
 ## Training and validation script
 
-Please run `training-and-validation.ipynb`, which demonstrates the Domain Adversarially Invariant Meta Learning (DAIML) algorithm. DAIML is the offline learning process for Neural-Fly. This script trains a wind-invariant representation of the aerodynamic effects on a quadrotor. After training the model, some simple statistics and plots are generated which show the model performance fitting to the training and testing data. 
+With the [public upstream dataset](https://github.com/aerorobotics/neural-fly/tree/main/data) available under `data/`, run `training-and-validation.ipynb`. The notebook implements Domain Adversarially Invariant Meta Learning (DAIML) to learn a wind-invariant representation of aerodynamic effects on a quadrotor. It plots and summarizes model performance on the training and test data.
 
 ## Filenaming scheme
 
@@ -35,7 +41,7 @@ For specific details please refer to the article.
 
 ## Experiment data
 
-Additionally, the data from the experiment results present in the paper is provided. To load the data, run the following in python
+With the upstream experiment CSVs under `data/experiment/`, load them in Python with
 
     import utils
     Data = utils.load_data(folder='data/experiment')

@@ -1,0 +1,9 @@
+/data/
+/output/
+/outputs/
+/lagacy/
+
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
